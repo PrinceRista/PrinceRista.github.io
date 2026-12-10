@@ -3,98 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B1752">
 <title>Nocrea 2.0 — Artworks, Videos & Novels</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,800;1,900&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0B1752;--red:#D10A3F;--sky:#3FA9F5;--sky2:#BFE8FF;--white:#fff;--ink:#16204f}
+:root{--navy:#0B1752;--navy2:#15266f;--red:#D10A3F;--sky:#3FA9F5;--sky2:#BFE8FF;--white:#fff;--ink:#16204f}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 html,body{margin:0;min-height:100%}
-body{font-family:Figtree,Arial,sans-serif;color:var(--white);min-height:100vh;overflow-x:hidden;
- background:linear-gradient(to bottom,#3fa9f5 0%,#75c7f7 45%,#bfe8ff 100%) fixed}
+body{font-family:Figtree,Arial,sans-serif;color:var(--white);min-height:100vh;overflow-x:hidden;background:linear-gradient(160deg,#238fe5 0%,#69bff5 48%,#d5effd 100%) fixed}
+body::before{content:"";position:fixed;inset:0;z-index:-1;opacity:.32;background-image:radial-gradient(rgba(255,255,255,.8) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(to bottom,#000,transparent 75%)}
 h1,h2,h3,.nav a{font-family:Archivo,Arial Black,sans-serif}
 
-/* drifting clouds */
-.cloud{position:fixed;width:170px;height:55px;background:rgba(255,255,255,.7);border-radius:50px;z-index:0;animation:drift linear infinite}
+.cloud{position:fixed;width:170px;height:55px;background:rgba(255,255,255,.62);border-radius:50px;z-index:0;filter:blur(.2px);animation:drift linear infinite;pointer-events:none}
 .cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
-.cloud::before{width:75px;height:75px;left:25px;bottom:15px}
-.cloud::after{width:95px;height:95px;right:20px;bottom:10px}
-.c1{top:14%;animation-duration:70s}.c2{top:42%;animation-duration:95s;animation-delay:-40s;transform:scale(1.2);opacity:.55}
-.c3{top:76%;animation-duration:120s;animation-delay:-80s;opacity:.4}
+.cloud::before{width:75px;height:75px;left:25px;bottom:15px}.cloud::after{width:95px;height:95px;right:20px;bottom:10px}
+.c1{top:14%;animation-duration:70s}.c2{top:42%;animation-duration:95s;animation-delay:-40s;transform:scale(1.2);opacity:.55}.c3{top:76%;animation-duration:120s;animation-delay:-80s;opacity:.4}
 @keyframes drift{from{left:-220px}to{left:110vw}}
 
-/* nav */
-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;
- padding:14px clamp(16px,4vw,48px);background:rgba(11,23,82,.88);backdrop-filter:blur(10px)}
-.brand img{height:44px;display:block;background:#fff;border-radius:8px;padding:2px 6px}
-.nav{display:flex;gap:6px;flex-wrap:wrap}
-.nav a{color:#fff;text-decoration:none;font-weight:800;font-style:italic;font-size:15px;padding:8px 14px;transform:skewX(-14deg);transition:background .25s}
-.nav a span{display:inline-block;transform:skewX(14deg)}
-.nav a:hover,.nav a:focus-visible{background:rgba(255,255,255,.15);outline:none}
-.nav a.on{background:var(--red)}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(16px,4vw,48px);background:rgba(11,23,82,.9);backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(11,23,82,.12)}
+.brand img{height:44px;display:block;background:#fff;border-radius:8px;padding:2px 6px;transition:transform .25s}.brand:hover img{transform:rotate(-3deg) scale(1.04)}
+.nav{display:flex;gap:4px;flex-wrap:wrap}.nav a{color:#fff;text-decoration:none;font-weight:800;font-style:italic;font-size:15px;padding:9px 13px;transform:skewX(-14deg);border-radius:7px;transition:.25s}.nav a span{display:inline-block;transform:skewX(14deg)}
+.nav a:hover,.nav a:focus-visible{background:rgba(255,255,255,.14);outline:none}.nav a.on{background:var(--red);box-shadow:0 6px 18px rgba(209,10,63,.25)}
 
-/* page wipe: the red 2.0 badge sweeps across on every page change */
-.wipe{position:fixed;inset:0;z-index:30;background:var(--red);transform:translateX(-120%) skewX(-14deg);pointer-events:none}
-.wipe.go{animation:wipe .7s cubic-bezier(.7,0,.3,1)}
-@keyframes wipe{0%{transform:translateX(-120%) skewX(-14deg)}45%,55%{transform:translateX(0) skewX(-14deg)}100%{transform:translateX(120%) skewX(-14deg)}}
+.wipe{position:fixed;inset:-10%;z-index:30;background:linear-gradient(135deg,var(--red),#ff315f);transform:translateX(-130%) skewX(-14deg);pointer-events:none}.wipe.go{animation:wipe .7s cubic-bezier(.7,0,.3,1)}@keyframes wipe{0%{transform:translateX(-130%) skewX(-14deg)}45%,55%{transform:translateX(0) skewX(-14deg)}100%{transform:translateX(130%) skewX(-14deg)}}
 
 main{position:relative;z-index:5;max-width:1040px;margin:0 auto;padding:clamp(32px,6vw,72px) clamp(16px,4vw,32px)}
-.page{display:none}.page.on{display:block}
-h2{font-size:clamp(34px,7vw,60px);font-style:italic;font-weight:900;margin:0 0 12px;text-shadow:0 3px 15px rgba(0,80,150,.2)}
-.lead{font-size:18px;line-height:1.7;max-width:60ch;margin:0 0 32px}
+.page{display:none}.page.on{display:block;animation:reveal .65s cubic-bezier(.2,.7,.2,1)}@keyframes reveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+h2{font-size:clamp(38px,7vw,68px);line-height:.95;letter-spacing:-.03em;font-style:italic;font-weight:900;margin:0 0 18px;text-shadow:0 4px 20px rgba(0,80,150,.18)}.lead{font-size:18px;line-height:1.7;max-width:60ch;margin:0 0 32px}
 
-.panel{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.55);border-radius:28px;padding:clamp(24px,5vw,48px);
- backdrop-filter:blur(15px);box-shadow:0 20px 60px rgba(0,90,160,.2)}
-.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}
-.hero img{width:100%;background:#fff;border-radius:22px}
-.links{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
-.links a{display:block;padding:20px;border-radius:18px;background:var(--navy);color:#fff;text-decoration:none;transition:transform .25s}
-.links a:hover{transform:translateY(-3px)}
-.links h3{margin:0 0 6px;font-style:italic}.links p{margin:0;opacity:.8;font-size:14px}
-.support{margin-top:28px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.support img{width:160px;background:#fff;border-radius:16px}
+.panel{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.55);border-radius:28px;padding:clamp(24px,5vw,48px);backdrop-filter:blur(15px);box-shadow:0 20px 60px rgba(0,90,160,.18)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}.hero img{width:100%;background:#fff;border-radius:22px;box-shadow:0 16px 40px rgba(11,23,82,.18);transform:rotate(1.5deg);transition:.35s}.hero:hover img{transform:rotate(-1deg) scale(1.015)}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}.links a{position:relative;overflow:hidden;display:block;padding:20px;border-radius:18px;background:var(--navy);color:#fff;text-decoration:none;transition:transform .25s,background .25s}.links a::after{content:"↗";position:absolute;right:18px;bottom:12px;font-size:22px;opacity:.35}.links a:hover{transform:translateY(-5px);background:var(--navy2)}
+.links h3{margin:0 0 6px;font-style:italic}.links p{margin:0;opacity:.8;font-size:14px;padding-right:20px}.support{margin-top:28px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}.support img{width:160px;background:#fff;border-radius:16px}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
-.item{background:#fff;color:var(--ink);border-radius:18px;overflow:hidden}
-.item .thumb{aspect-ratio:4/3;background:var(--sky2);display:flex;align-items:center;justify-content:center;font-size:42px}
-.item img,.item video{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.item div.t{padding:14px 16px}.item h3{margin:0 0 4px;font-size:17px}.item p{margin:0;font-size:14px;opacity:.75}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}.item{background:#fff;color:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(11,23,82,.12);transition:transform .25s,box-shadow .25s}.item:hover{transform:translateY(-6px) rotate(.3deg);box-shadow:0 20px 40px rgba(11,23,82,.2)}
+.item .thumb{aspect-ratio:4/3;background:linear-gradient(135deg,var(--sky2),#fff);display:flex;align-items:center;justify-content:center;font-size:42px}.item img,.item video{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.item div.t{padding:14px 16px}.item h3{margin:0 0 4px;font-size:17px}.item p{margin:0;font-size:14px;opacity:.75}
 
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.contact a{display:block;padding:26px;border-radius:20px;color:#fff;text-decoration:none;transition:transform .25s}
-.contact a:hover{transform:scale(1.02)}
-.wa{background:#128C4B}.mail{background:var(--navy)}
-.contact h3{margin:0 0 6px;font-style:italic;font-size:24px}.contact p{margin:0;word-break:break-all;opacity:.9}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:16px}.contact a{display:block;padding:26px;border-radius:20px;color:#fff;text-decoration:none;transition:transform .25s,filter .25s}.contact a:hover{transform:scale(1.025);filter:saturate(1.15)}.wa{background:#128C4B}.mail{background:var(--navy)}.contact h3{margin:0 0 6px;font-style:italic;font-size:24px}.contact p{margin:0;word-break:break-word;opacity:.9}
 
-footer{position:relative;z-index:5;text-align:center;padding:24px;font-size:13px;color:rgba(11,23,82,.7)}
+footer{position:relative;z-index:5;text-align:center;padding:24px;font-size:13px;color:rgba(11,23,82,.75)}
 
-@media(max-width:720px){.hero,.contact,.links{grid-template-columns:1fr}.brand img{height:36px}.nav a{font-size:13px;padding:7px 10px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:720px){header{align-items:flex-start}.hero,.contact,.links{grid-template-columns:1fr}.brand img{height:36px}.nav{justify-content:flex-end}.nav a{font-size:12px;padding:7px 8px}.hero{gap:20px}.hero img{max-width:420px}.support img{width:130px}}
+@media(max-width:440px){header{flex-wrap:wrap}.nav{width:100%;justify-content:space-between}.nav a{flex:1;text-align:center;padding:7px 4px}.nav a span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
 <div class="wipe" id="wipe"></div>
-
 <header>
- <a class="brand" href="#beranda"><img src="nocrea-logo.jpg" alt="Nocrea 2.0"></a>
- <nav class="nav">
-  <a href="#beranda"><span>Beranda</span></a>
-  <a href="#artworks"><span>Artworks</span></a>
-  <a href="#videos"><span>Videos</span></a>
-  <a href="#novels"><span>Novels</span></a>
-  <a href="#contact"><span>Contact</span></a>
+ <a class="brand" href="#beranda" aria-label="Nocrea home"><img src="nocrea-logo.jpg" alt="Nocrea 2.0"></a>
+ <nav class="nav" aria-label="Main navigation">
+  <a href="#beranda"><span>Beranda</span></a><a href="#artworks"><span>Artworks</span></a><a href="#videos"><span>Videos</span></a><a href="#novels"><span>Novels</span></a><a href="#contact"><span>Contact</span></a>
  </nav>
 </header>
-
 <main>
- <!-- BERANDA / HOME -->
  <section class="page" id="beranda">
   <div class="panel hero">
-   <div>
-    <h2>Made by Nocrea</h2>
-    <p class="lead">Nocrea 2.0 is my creative studio. Every artwork, video and novel here is something I made myself, from the first sketch to the final edit.</p>
-   </div>
+   <div><h2>Made by Nocrea</h2><p class="lead">Nocrea 2.0 is my creative studio. Every artwork, video and novel here is something I made myself, from the first sketch to the final edit.</p></div>
    <img src="nocrea-logo.jpg" alt="Nocrea 2.0 logo">
   </div>
   <div class="links">
@@ -102,71 +71,42 @@ footer{position:relative;z-index:5;text-align:center;padding:24px;font-size:13px
    <a href="#videos"><h3>Videos</h3><p>Videos I made and edited</p></a>
    <a href="#novels"><h3>Novels</h3><p>Stories I’ve written</p></a>
   </div>
-  <div class="panel support">
-   <img src="bhain-logo.jpg" alt="Bhain logo">
-   <div><h3 style="margin:0 0 6px;font-style:italic">Supported by Bhain</h3><p style="margin:0">Thank you to Bhain for supporting Nocrea.</p></div>
-  </div>
+  <div class="panel support"><img src="bhain-logo.jpg" alt="Bhain logo"><div><h3 style="margin:0 0 6px;font-style:italic">Supported by Bhain</h3><p style="margin:0">Thank you to Bhain for supporting Nocrea.</p></div></div>
  </section>
-
- <!-- ARTWORKS -->
  <section class="page" id="artworks">
-  <h2>Artworks</h2>
-  <p class="lead">Illustrations and character designs, drawn by me.</p>
+  <h2>Artworks</h2><p class="lead">Illustrations and character designs, drawn by me.</p>
   <div class="grid">
-   <!-- To add an artwork, copy this block and replace the thumb div with: <img src="your-image.jpg" alt="Title"> -->
    <div class="item"><div class="thumb">🎨</div><div class="t"><h3>First artwork</h3><p>Coming soon</p></div></div>
    <div class="item"><div class="thumb">✏️</div><div class="t"><h3>Character design</h3><p>Coming soon</p></div></div>
   </div>
  </section>
-
- <!-- VIDEOS -->
  <section class="page" id="videos">
-  <h2>Videos</h2>
-  <p class="lead">Videos I made and edited myself.</p>
-  <div class="grid">
-   <!-- To add a video: <video src="your-video.mp4" controls></video> or a YouTube <iframe> -->
-   <div class="item"><div class="thumb">🎬</div><div class="t"><h3>First video</h3><p>Coming soon</p></div></div>
-  </div>
+  <h2>Videos</h2><p class="lead">Videos I made and edited myself.</p>
+  <div class="grid"><div class="item"><div class="thumb">🎬</div><div class="t"><h3>First video</h3><p>Coming soon</p></div></div></div>
  </section>
-
- <!-- NOVELS -->
  <section class="page" id="novels">
-  <h2>Novels</h2>
-  <p class="lead">Stories I’ve written. Pick one and start reading.</p>
-  <div class="grid">
-   <div class="item"><div class="thumb">📖</div><div class="t"><h3>First novel</h3><p>Coming soon</p></div></div>
-  </div>
+  <h2>Novels</h2><p class="lead">Stories I’ve written. Pick one and start reading.</p>
+  <div class="grid"><div class="item"><div class="thumb">📖</div><div class="t"><h3>First novel</h3><p>Coming soon</p></div></div></div>
  </section>
-
- <!-- CONTACT -->
  <section class="page" id="contact">
-  <h2>Contact me</h2>
-  <p class="lead">For commissions, collaborations or questions, reach me here.</p>
+  <h2>Contact me</h2><p class="lead">For commissions, collaborations or questions, reach me here.</p>
   <div class="contact">
    <a class="wa" href="https://whatsapp.com/channel/0029VbCKMtNFXUuf9ngeze1c" target="_blank" rel="noopener"><h3>WhatsApp Channel</h3><p>Follow for updates</p></a>
    <a class="mail" href="mailto:nocrea2point0@aoul.com"><h3>Email</h3><p>nocrea2point0@aoul.com</p></a>
   </div>
  </section>
 </main>
-
 <footer>© 2026 Nocrea 2.0 · Supported by Bhain</footer>
-
 <script>
 const pages=["beranda","artworks","videos","novels","contact"];
 const wipe=document.getElementById("wipe");
 function show(first){
  const id=pages.includes(location.hash.slice(1))?location.hash.slice(1):"beranda";
- const swap=()=>{
-  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id===id));
-  document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+id));
-  window.scrollTo(0,0);
- };
+ const swap=()=>{document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id===id));document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+id));window.scrollTo({top:0,behavior:"instant"});};
  if(first||matchMedia("(prefers-reduced-motion: reduce)").matches){swap();return}
- wipe.classList.remove("go");void wipe.offsetWidth;wipe.classList.add("go");
- setTimeout(swap,330);
+ wipe.classList.remove("go");void wipe.offsetWidth;wipe.classList.add("go");setTimeout(swap,330);
 }
-addEventListener("hashchange",()=>show(false));
-show(true);
+addEventListener("hashchange",()=>show(false));show(true);
 </script>
 </body>
 </html>
